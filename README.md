@@ -1,147 +1,51 @@
 # API-TENIS
 
-Sistema de análise e acompanhamento de partidas de tênis, com backend em Node.js/Express e frontend em HTML/CSS/JavaScript para registrar pontos, acompanhar placar, avaliar comportamentos e visualizar estatísticas.
+Sistema para acompanhar partidas de tênis: marca os pontos, registra o comportamento do atleta e mostra gráficos da partida. É uma demonstração, com o desenvolvimento em pausa.
 
-## Descrição do projeto
+<img src="docs/placar.webp" alt="Placar de uma partida com jogadoras de exemplo" width="100%">
 
-O projeto foi pensado para auxiliar na análise de desempenho de jogadores de tênis durante partidas, registrando cada ponto, o contexto da troca, o resultado da jogada e indicadores comportamentais do atleta.
+[Abrir a demonstração](https://api-tenis-kg79.onrender.com/) (a primeira abertura demora alguns segundos)
 
-A aplicação permite:
+## O que ele faz
 
-- configurar partida com nomes dos jogadores, quantidade de sets e formato do set decisivo;
-- registrar pontos e atualizar o placar em tempo real;
-- analisar o comportamento do atleta em diferentes momentos do jogo;
-- salvar registros de arbitragem e eventos de partida;
-- consultar partidas anteriores e visualizar gráficos de análise;
-- desfazer o último ponto registrado;
-- manter os dados persistidos em MongoDB.
+- Placar em tempo real, com melhor de 3 ou de 5 sets, tiebreak e super tiebreak.
+- Registro do comportamento do atleta em cada ponto, na virada de lado e no fim do set.
+- Registro de pedidos de arbitragem.
+- Opção de desfazer o último ponto.
+- Histórico de partidas, com gráficos.
 
-## Funcionalidades principais
+## Tecnologias
 
-- Controle de placar em tempo real
-- Suporte a melhor de 3 ou melhor de 5 sets
-- Tiebreak e super tiebreak
-- Registro de pontos com contexto de ação
-- Modais de avaliação comportamental por parte do jogador
-- Registro de arbitragem
-- Visualização de estatísticas por gráficos
-- Persistência em banco MongoDB
-- API REST para gerenciamento de partidas
+Node.js, Express e MongoDB no servidor. HTML, CSS, JavaScript, Bootstrap e D3.js nas telas.
 
-## Stack tecnológica
+## Como rodar
 
-### Backend
-- Node.js
-- Express
-- MongoDB + Mongoose
-- dotenv
-- UUID
-
-### Frontend
-- HTML
-- CSS
-- JavaScript
-- Bootstrap
-
-## Estrutura do repositório
-
-```text
-API-TENIS/
-├── backend/
-│   ├── server.js
-│   ├── tennisLogic.js
-│   ├── package.json
-│   └── package-lock.json
-├── frontend/
-│   ├── index.html
-│   ├── graficos.html
-│   ├── script.js
-│   ├── graficos.js
-│   ├── cover.css
-│   ├── graficos.css
-│   └── assets/
-├── .gitignore
-└── README.md
-```
-
-## Como executar o projeto
-
-### 1. Clonar o repositório
+Você precisa do Node.js e do MongoDB.
 
 ```bash
 git clone https://github.com/LucasS059/API-TENIS.git
-cd API-TENIS
-```
-
-### 2. Instalar dependências do backend
-
-```bash
-cd backend
+cd API-TENIS/backend
 npm install
+npm start
 ```
 
-### 3. Configurar MongoDB
+O sistema abre em `http://localhost:3000`. Para usar outro banco ou outra porta, crie um `.env` na pasta `backend`:
 
-Certifique-se de que o MongoDB esteja em execução localmente ou configure uma URI externa.
-
-Por padrão, o backend tenta conectar em:
-
-```bash
-mongodb://localhost/tennis
 ```
-
-Se necessário, crie um arquivo `.env` dentro da pasta `backend` com o seguinte conteúdo:
-
-```env
 MONGODB_URI=mongodb://localhost/tennis
 PORT=3000
 ```
 
-### 4. Iniciar o backend
+## Rotas
 
-```bash
-npm start
-```
-
-Ou em modo desenvolvimento com reinício automático:
-
-```bash
-npm run dev
-```
-
-### 5. Abrir a aplicação
-
-O frontend é servido localmente pelo backend.
-
-Acesse no navegador:
-
-```text
-http://localhost:3000/
-```
-
-Para acessar a página de gráficos:
-
-```text
-http://localhost:3000/graficos.html
-```
-
-## API REST
-
-O backend expõe endpoints para gerenciamento das partidas, incluindo:
-
-- `POST /api/partida` — criar uma nova partida
-- `POST /api/partida/:id/ponto` — registrar um ponto
-- `POST /api/partida/:id/undo` — desfazer o último ponto
-- `POST /api/partida/:partidaId/set/:setId/game/:gameId/changeover` — salvar dados da virada de lado
-- `POST /api/partida/:partidaId/set/:setId/comportamento` — salvar comportamento do set
-- `POST /api/partida/:id/arbitragem` — registrar arbitragem
-- `GET /api/partidas-list` — listar partidas
-- `GET /api/partida/:id` — buscar uma partida específica
-- `DELETE /api/partida/:id` — excluir uma partida
-
-## Observações
-
-Este projeto foi construído como uma ferramenta interna de análise de desempenho no tênis, com foco em observação de padrões táticos, comportamentais e emocionais durante as partidas.
-
-A estrutura atual combina uma interface web com uma API de persistência, tornando o sistema fácil de evoluir, testar e adaptar para novas métricas de análise.
-
+| Rota | O que faz |
+| --- | --- |
+| `POST /api/partida` | Cria uma partida |
+| `GET /api/partida/:id` | Busca uma partida |
+| `DELETE /api/partida/:id` | Exclui uma partida |
+| `GET /api/partidas-list` | Lista as partidas |
+| `POST /api/partida/:id/ponto` | Registra um ponto |
+| `POST /api/partida/:id/undo` | Desfaz o último ponto |
+| `POST /api/partida/:id/arbitragem` | Registra um pedido de arbitragem |
+| `POST /api/partida/:partidaId/set/:setId/comportamento` | Salva o comportamento no fim do set |
+| `POST /api/partida/:partidaId/set/:setId/game/:gameId/changeover` | Salva o comportamento na virada de lado |
