@@ -145,27 +145,3 @@ Este projeto foi construído como uma ferramenta interna de análise de desempen
 
 A estrutura atual combina uma interface web com uma API de persistência, tornando o sistema fácil de evoluir, testar e adaptar para novas métricas de análise.
 
-## Licença
-
-Este projeto não possui uma licença definida no repositório no momento. Caso queira, você pode adicionar uma licença como MIT ou GPL.
-
-## Contribuição
-
-Contribuições são bem-vindas. Para colaborar:
-
-1. Faça um fork do projeto
-2. Crie uma branch para sua funcionalidade
-3. Commit das alterações
-4. Abra um pull request
-
-## Autor
-
-LucasS059
-
-## Descrição sugerida para o repositório no GitHub
-
-`Sistema de análise de partidas de tênis com backend em Node.js, frontend em JavaScript e persistência em MongoDB.`
-
-Ou uma versão mais completa:
-
-`Aplicação para registrar pontos, acompanhar placares, avaliar comportamento de jogadores e visualizar análises de partidas de tênis.`
